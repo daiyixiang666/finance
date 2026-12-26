@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>央行的资产负债表 · 金融</title><meta name="description" content="扩表、缩表、冲销、QE 和 YCC，用同一张表看懂。"><link rel="stylesheet" href="./_astro/Base.CSAjl_ej.css"></head><body><a class="skip" href="#main">跳到正文</a><header class="site-top"><a class="brand" href="./index.html">金融</a></header><main class="article-wrap" id="main"><header class="article-header"><p class="crumb">货币与央行</p><h1>央行的资产负债表</h1><p class="subtitle">扩表、缩表、冲销、QE 和 YCC，用同一张表看懂。</p></header><div class="article-grid"><article class="prose"><p>央行的每个操作都能写成资产负债表上的两笔账。看懂这张表，就不用逐个背工具。</p>
+<h2 id="表长什么样">表长什么样</h2>
+<table>
+<thead>
+<tr>
+<th>资产</th>
+<th>负债</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>国债等债券</td>
+<td>银行准备金</td>
+</tr>
+<tr>
+<td>外汇储备、黄金</td>
+<td>流通中的现金</td>
+</tr>
+<tr>
+<td>对银行的贷款（逆回购、MLF、再贷款）</td>
+<td>政府存款</td>
+</tr>
+<tr>
+<td></td>
+<td>央行票据</td>
+</tr>
+</tbody>
+</table>
+<p>准备金记在负债端，因为它是商业银行存在央行的钱，央行欠着银行。</p>
+<div class="fix">
+<p>逆回购在资产端还是负债端，取决于是哪国的央行，因为两边叫法相反：</p>
+<ul>
+<li><strong>中国</strong>：逆回购是央行借钱给银行，是<strong>资产</strong>，作用是放水。</li>
+<li><strong>美国</strong>：隔夜逆回购（ON RRP）是货币基金把钱存到美联储，是<strong>负债</strong>，作用是收水。</li>
+</ul>
+</div>
+<h2 id="扩表和缩表">扩表和缩表</h2>
+<p><strong>扩表</strong>是资产和负债同时变大。央行买国债，或者借钱给银行，准备金随之增加。</p>
+<p><strong>缩表</strong>是两边同时变小。央行可以主动卖出资产，也可以等债券、MLF 或逆回购到期后不再续作。后一种叫被动缩表，对市场的冲击通常较小。</p>
+<div class="dg" data-dg="balance" data-caption="示意数字，单位是亿元。"><p>按钮：买国债、买外汇、发央票、MLF 到期不续、财政花钱（这张图需要开启脚本才能动。）</p></div>
+<h2 id="买外汇为什么不一定放水">买外汇为什么不一定放水</h2>
+<p>央行买入 100 亿外汇，表的变化是”外汇 +100，准备金 +100”，一定扩表。但央行可以再把准备金收回来，比如发行央行票据：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>资产</th>
+<th>负债</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>买外汇</td>
+<td>外汇 +100</td>
+<td>准备金 +100</td>
+</tr>
+<tr>
+<td>发央票</td>
+<td>不变</td>
+<td>准备金 −100，央票 +100</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>外汇 +100</td>
+<td>央票 +100，准备金不变</td>
+</tr>
+</tbody>
+</table>
+<p>这叫<strong>冲销</strong>。表变大了，银行手里的准备金没有变多。</p>
+<p>提高法定准备金率也能对冲，不过原理不同：准备金总量不减少，只是更多被锁住，不能自由使用。</p>
+<div class="key">
+<p>看流动性，要看可以自由使用的准备金，不能只看央行总资产。</p>
+</div>
+<h2 id="qe-和-ycc">QE 和 YCC</h2>
+<p>利率降到零附近以后，央行还想压低长期利率，有两种做法。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>QE（量化宽松）</th>
+<th>YCC（收益率曲线控制）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>央行承诺什么</td>
+<td>买多少</td>
+<td>利率是多少</td>
+</tr>
+<tr>
+<td>规模</td>
+<td>事先确定</td>
+<td>不确定，看市场抛多少</td>
+</tr>
+<tr>
+<td>利率</td>
+<td>由市场决定</td>
+<td>被压在目标附近</td>
+</tr>
+</tbody>
+</table>
+<div class="dg" data-dg="qe" data-caption="示意模型：抛售压力每增加 1，没有央行时利率上升 0.35 个百分点。"><p>比较 QE 和 YCC 在抛售压力下的利率与买入量（这张图需要开启脚本才能动。）</p></div>
+<p>债券价格和收益率反向变动。YCC 下，只要有人抛售把收益率推过上限，央行就买，直到收益率回来。市场相信央行会守住时，央行反而不用买很多。市场不信时，它可能要买下大部分流通的债券。</p>
+<p><strong>用过 YCC 的央行</strong></p>
+<ul>
+<li>美国，1942 到 1951 年。见<a href="./fiscal-monetary.html">财政和央行的边界</a>。</li>
+<li>日本，2016 年开始，<a href="https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240319a.htm">2024 年 3 月结束</a>。</li>
+<li>澳大利亚，2020 到 2021 年，目标是 3 年期国债。</li>
+</ul>
+<h3 id="代价">代价</h3>
+<p>央行同一时间只能守住一样东西。守住利率，就放弃了对货币数量的控制。通胀上来时仍然压着名义利率，实际利率就会变成负数：</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>实际利率</mtext><mo>≈</mo><mtext>名义利率</mtext><mo>−</mo><mtext>预期通胀</mtext></mrow><annotation encoding="application/x-tex">\text{实际利率}\approx\text{名义利率}-\text{预期通胀}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">实际利率</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">名义利率</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">预期通胀</span></span></span></span></span></span>
+<p>这会伤害存款和债券的持有人，也是<a href="./gold.html">黄金</a>受益的环境。</p></article><details class="toc" open><summary>本页目录</summary><nav aria-label="本页目录"><a href="#表长什么样">表长什么样</a><a href="#扩表和缩表">扩表和缩表</a><a href="#买外汇为什么不一定放水">买外汇为什么不一定放水</a><a href="#qe-和-ycc">QE 和 YCC</a></nav></details></div><footer class="article-footer"><p class="pager"><a href="./money-creation.html">← 钱是怎么发行出来的</a><a class="next" href="./fiscal-monetary.html">财政和央行的边界 →</a></p></footer></main><script src="./diagrams.js"></script></body></html>
