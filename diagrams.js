@@ -340,6 +340,32 @@
     sweep(root);
   };
 
+  // ---- 一张债券逐年折现：票息 5，面值 100，10 年 ----
+  D.pv = (root) => {
+    root.replaceChildren();
+    slider(root, '市场利率', 0, 10, 0.25, 2, (v) => `${fmt(v, 2)}%`, (v) => draw(v));
+    const years = Array.from({ length: 10 }, (_, i) => i + 1);
+    const g = plot(root, { x: [0.4, 10.6], y: [0, 5], xt: years, yt: [0, 1, 2, 3, 4, 5], H: 200, xl: '第几年收到', yl: '每年 5 元利息，今天值多少', alt: '十年里每年 5 元利息折成今天的价值' });
+    const cols = years.map((t) => {
+      const at = { x: g.X(t - 0.32), width: g.X(t + 0.32) - g.X(t - 0.32) };
+      const now = s('rect', { ...at, fill: GREEN });
+      g.layer.append(s('rect', { ...at, y: g.Y(5), height: g.Y(0) - g.Y(5), fill: '#eceef1' }), now);
+      return now;
+    });
+    legend(root, [[GREEN, '今天的价值'], ['#d3d7dd', '等待的代价']]);
+    const bar = bars(root), p = note(root);
+    const draw = (y) => {
+      const now = years.map((t) => 5 / (1 + y / 100) ** t), interest = now.reduce((a, b) => a + b), face = 100 / (1 + y / 100) ** 10, price = interest + face;
+      cols.forEach((c, i) => put(c, { y: g.Y(now[i]), height: g.Y(0) - g.Y(now[i]) }, []));
+      bar('10 笔利息', interest, 150, fmt(interest, 1), GREEN);
+      bar('到期的 100 元', face, 150, fmt(face, 1), GREEN);
+      bar('债券价格', price, 150, fmt(price, 1), ORANGE);
+      p.textContent = y < 5 ? `新债每年只付 ${fmt(y, 2)} 元，这张付 5 元，所以比面值 100 贵。` : y > 5 ? `新债每年付 ${fmt(y, 2)} 元，这张只付 5 元，所以要打折才有人买。` : '新债也付 5 元，两张一样好，价格正好是 100。';
+    };
+    draw(2);
+    sweep(root);
+  };
+
   // ---- 债务比例的走势 ----
   D.debtpath = (root) => {
     root.replaceChildren();
