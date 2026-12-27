@@ -385,6 +385,28 @@
     sweep(root);
   };
 
+  // ---- 票息花掉还是再投资：面值 100，票息 5，10 年 ----
+  D.reinvest = (root) => {
+    root.replaceChildren();
+    slider(root, '再投资利率', 0, 10, 0.5, 5, (v) => `${fmt(v, 1)}%`, (v) => draw(v));
+    const years = Array.from({ length: 11 }, (_, i) => i);
+    const g = plot(root, { x: [0, 10], y: [100, 180], xt: [0, 2, 4, 6, 8, 10], yt: [100, 120, 140, 160, 180], xl: '第几年', yl: '本金加累计利息（元）', alt: '利息花掉和利息再投资的十年对比' });
+    g.line(GRAY, 3)(years.map((t) => [t, 100 + 5 * t]));
+    const line = g.line(GREEN, 3), end = g.dot(GREEN);
+    g.dot(GRAY)(10, 150);
+    legend(root, [[GREEN, '利息再投资'], [GRAY, '利息拿来花掉']]);
+    const p = note(root);
+    const draw = (r) => {
+      let saved = 0;
+      const pts = years.map((t) => { if (t) saved = saved * (1 + r / 100) + 5; return [t, 100 + saved]; });
+      line(pts);
+      end(10, pts[10][1]);
+      p.textContent = `利息花掉，10 年一共拿到 150 元。每次都按 ${fmt(r, 1)}% 再投资，一共 ${fmt(pts[10][1], 1)} 元，多出 ${fmt(pts[10][1] - 150, 1)} 元。`;
+    };
+    draw(5);
+    sweep(root);
+  };
+
   // ---- 债务比例的走势 ----
   D.debtpath = (root) => {
     root.replaceChildren();
