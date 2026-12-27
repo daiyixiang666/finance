@@ -319,6 +319,25 @@
     every(root, 3200, () => pick((k = (k + 1) % modes.length)));
   };
 
+  // ---- 市场利率 = 预期通胀 + 实际利率 ----
+  D.fisher = (root) => {
+    root.replaceChildren();
+    let inflation = 3, rate = 5;
+    slider(root, '预期通胀', 0, 10, 0.5, inflation, (v) => `${fmt(v, 1)}%`, (v) => { inflation = v; draw(); });
+    slider(root, '市场利率', 0, 10, 0.5, rate, (v) => `${fmt(v, 1)}%`, (v) => { rate = v; draw(); });
+    const bar = bars(root), p = note(root);
+    const draw = () => {
+      const real = rate - inflation;
+      bar('市场利率', rate, 10, `${fmt(rate, 1)}%`, BLUE);
+      bar('补偿通胀', inflation, 10, `${fmt(inflation, 1)}%`, GRAY);
+      bar('实际利率', Math.abs(real), 10, `${fmt(real, 1)}%`, real < 0 ? ORANGE : GREEN);
+      p.textContent = `借出 100 元，一年后收回 ${fmt(100 + rate, 1)} 元。原来 100 元的东西，那时要 ${fmt(100 + inflation, 1)} 元。`
+        + (real > 0 ? `买完还剩 ${fmt(real, 1)} 元，这才是真赚的。` : real < 0 ? `还差 ${fmt(-real, 1)} 元，拿到了利息，购买力却少了。` : '刚好买回一样多的东西，等于白借。');
+    };
+    draw();
+    sweep(root);
+  };
+
   // ---- 债券价格与利率 ----
   D.bond = (root) => {
     root.replaceChildren();
